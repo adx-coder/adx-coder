@@ -2,85 +2,69 @@
 
 # Ashwath David
 
-**Applied AI · Mechanistic Interpretability · Agentic Systems**
+**ML engineer · agent harnesses · model optimization and training**
 
-MS Data Science, University of Maryland 
+M.S. Data Science, University of Maryland · graduating May 2027
 
-I build production AI systems and crack them open to understand why they work.
+I train large models and build the harnesses that let agents run on them reliably.
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-0A66C2?style=flat-square&logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ashwath-david/)
-&nbsp;&nbsp;
+&nbsp;
+[![Hugging Face](https://img.shields.io/badge/Hugging_Face-FFD21E?style=flat-square&logo=huggingface&logoColor=black)](https://huggingface.co/NetoAISolutions)
+&nbsp;
 [![arXiv](https://img.shields.io/badge/arXiv-B31B1B?style=flat-square&logo=arxiv&logoColor=white)](https://arxiv.org/abs/2504.16460)
-&nbsp;&nbsp;
+&nbsp;
 [![Email](https://img.shields.io/badge/adavid12@umd.edu-333?style=flat-square&logo=gmail&logoColor=white)](mailto:adavid12@umd.edu)
 
 </div>
 
 <br/>
 
-> *I don't use LLMs as answer machines. I use them as components in validated pipelines — with evidence grounding, anti-hallucination checks, and human-in-the-loop gates where the stakes require it.*
+#### what I'm working on
+
+- **Agent harnesses.** The loop around the model matters as much as the model: planning and critique, tool routing, memory, sandboxed execution, approval gates, and evals that catch an agent being confidently wrong. I build these for ViNG, NetoAI's agentic AI workspace for network engineers.
+- **Model optimization and training.** Domain adaptation of large MoE models, distilling their reasoning into smaller dense ones, and getting them served cheaply (LoRA/FSDP, quantization, vLLM, TensorRT-LLM).
+- **Evaluation.** LLM-as-judge and contamination-safe benchmarks, so a number on a leaderboard means what it says.
 
 <br/>
 
----
-
-<br/>
-
-#### work
-
-Trained a family of **domain-specific LLMs** (1.5B–18B) with LoRA/QLoRA and a custom tokenizer — deployed on Trainium at 8x cost savings, ranked #1 on an industry-wide leaderboard. Built the **embedding model** that sits underneath (triplet-loss fine-tuned, 88–93% RAG accuracy vs 75% generic, published at EMNLP 2025).
-
-Built a **GenAI developer platform** used by 200+ engineers — including a code dependency graph analyzer, enterprise hybrid RAG (92% accuracy @ 50K QPS), and agentic SQL-to-NL (95% accuracy). Deployed for Fortune 500 clients.
-
-Built a **production voice AI pipeline** — streaming ASR→LLM→TTS at sub-500ms latency with a novel 3-stage barge-in system (32ms instant pause → evidence accumulation → reversible resolution) and adaptive VAD with hysteresis.
-
-Built **autonomous agent systems** for incident response (8-agent DAG with reflection loops and policy-as-code governance) and network fault diagnosis (10-node pipeline, 25 API integrations, zero-LLM classifier at <1ms, Neo4j memory).
-
-Currently a grad researcher at UMD studying **geopolitical bias in LLMs** through causal tracing and activation patching.
-
-<br/>
-
-#### research
+#### selected work
 
 | | |
 |---|---|
-| **mechanistic interpretability** | causal tracing · activation patching · logit attribution · tuned lens |
-| **geopolitical bias** | how LLMs encode and reproduce geopolitical framing  |
-| **agentic evaluation** | LLM-as-judge for measuring agent reliability in production |
+| **284B MoE adaptation** | Telecom SFT of DeepSeek-V4-Flash (284B MoE) with FSDP-sharded LoRA on 4×H100, then distilled into Qwen-3.5-27B to match a 120B open model at ~4.4× fewer parameters. |
+| **[TSLAM](https://huggingface.co/NetoAISolutions)** | Open telecom LLMs (1.5B–18B) trained on 2B+ tokens with SageMaker and Trainium at 8× lower cost than GPU. **#1 on GSMA Open Telco LLM Benchmarks 2.0.** Served on vLLM and TensorRT at 50K+ requests a day. |
+| **[T-VEC](https://huggingface.co/NetoAISolutions/T-VEC)** | First telecom embedding model (triplet-loss fine-tune of gte-Qwen2-1.5B). EMNLP 2025, MIT licensed, 296K+ downloads. |
+| **Tool-calling agents** | Fine-tuned Nous Hermes for tool calling and built its agent harness. Closed-loop IP and 5G Core fault management with Jio, Pegasystems and MuleSoft, recognized at TM Forum DTW Ignite. |
+| **GSMA Open Telco benchmarks** | Sole engineering lead on the evaluation infrastructure across 15+ operators, and author of its LLM-as-judge framework. Built the 100K-example IETF RFC corpus behind the OTel models (acknowledged in a NeurIPS 2026 Spotlight paper). |
+| **[NovaOps v2](https://github.com/adx-coder/NovaOps_v2)** | Multi-agent SRE incident response: eight agents diagnose, an isolated four-juror panel validates the root cause, and every remediation clears a policy-as-code gate. |
+| **FLOW** | Model-agnostic voice agent platform at sub-500ms time-to-first-audio, with barge-in that accumulates evidence and can reverse a wrong interrupt. |
+| **knots** | 2nd place, UMD Smith Main Street AI Hackathon 2026. Agents discover and vet AI tools for small businesses; people approve what goes live. |
+
+Earlier: founding engineer on [Synapt](https://synapt.ai) at Prodapt (Gartner-recognized GenAI developer platform), and mechanistic-interpretability research on geopolitical bias in LLMs at UMD CLIP Lab (IC2S2 2026).
 
 <br/>
 
 #### papers
 
 ```
-[1] Telecom Vectorization Model          EMNLP 2025        arxiv.org/abs/2504.16460
-[2] Low-Latency Voice Agents             preprint          arxiv.org/abs/2508.04721
-[3] Telecom-Specific Language Model      preprint          arxiv.org/abs/2505.07877
-[4] IoT Security Feature Extraction      ICIDCA 2024       Elsevier
+[1] T-VEC: Telecom Vectorization Model        EMNLP 2025       arxiv.org/abs/2504.16460
+[2] TSLAM: Telecom-Specific Language Model    preprint         arxiv.org/abs/2505.07877
+[3] Low-Latency Voice Agents for Telecom      preprint         arxiv.org/abs/2508.04721
+[4] GeopoliScope (geopolitical bias in LLMs)  IC2S2 2026
+[5] Feature Extraction for IoT Security       ICIDCA 2024      Elsevier
 ```
 
 <br/>
 
----
-
-<br/>
+#### toolbox
 
 ```
-training      LoRA · QLoRA · SFT · DPO · DeepSpeed · FSDP · Trainium
-serving       vLLM · TensorRT-LLM · GPTQ · AWQ · Triton
-agents        LangGraph · Strands · LlamaIndex · Semantic Kernel
-retrieval     FAISS · Neo4j · Pinecone · hybrid search · reranking
-interp        TransformerLens · causal tracing · activation patching
-speech        Whisper · Nemotron · Kokoro TTS · VAD
-infra         Docker · K8s · Ray · AWS · GCP
-languages     Python · C++ · Rust · SQL · TypeScript
+training      PyTorch · LoRA / QLoRA · FSDP · DeepSpeed · SFT · DPO · RLHF · distillation · Trainium
+optimization  vLLM · TensorRT-LLM · Triton · quantization (GPTQ, AWQ, FP8, INT8)
+agents        harness design · tool-calling fine-tunes · MCP · LangGraph · AWS Strands · sandboxed execution
+evals         LLM-as-judge · benchmark design · contamination and drift checks · W&B
+retrieval     Qdrant · Milvus · FAISS · Neo4j · hybrid search · reranking
+infra         FastAPI · PostgreSQL · Redis · Kafka · Docker · Kubernetes · AWS · GCP
+languages     Python · C++ · SQL · TypeScript
 ```
-
-<br/>
-
-<div align="center">
-
-<img width="49%" src="https://github-readme-stats.vercel.app/api?username=adx-coder&show_icons=true&theme=github_dark&count_private=true&hide_border=true&bg_color=0d1117&icon_color=58a6ff&title_color=58a6ff" />
-<img width="49%" src="https://github-readme-stats.vercel.app/api/top-langs/?username=adx-coder&layout=compact&theme=github_dark&hide_border=true&bg_color=0d1117&title_color=58a6ff"/>
-
-</div>
